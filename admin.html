@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <title>管理台 · 对牛弹琴</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site-settings.js" defer></script>
+  <script src="library.js" defer></script>
+  <script src="player.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body class="management">
+  <main class="desk">
+    <header class="desk-header">
+      <a href="./">← 回到小牛身边</a>
+      <h1>小牛管理台</h1>
+    </header>
+    <div class="desk-grid">
+      <section class="desk-panel">
+        <h2>声音调配</h2>
+        <form id="settings">
+          <div class="sound-controls">
+            <label class="slider-row" for="master">总音量 <output for="master"></output><input id="master" type="range" name="master" min="0" max="100"></label>
+            <label class="slider-row" for="music-level">音乐 <output for="music-level"></output><input id="music-level" type="range" name="music" min="0" max="100"></label>
+            <label class="slider-row" for="piano">轻触小牛的琴音 <output for="piano"></output><input id="piano" type="range" name="piano" min="0" max="100"></label>
+            <label class="slider-row" for="rain">细雨 <output for="rain"></output><input id="rain" type="range" name="rain" min="0" max="100"></label>
+            <label class="slider-row" for="wind">微风 <output for="wind"></output><input id="wind" type="range" name="wind" min="0" max="100"></label>
+          </div>
+          <label class="checkbox-row"><input type="checkbox" name="continuous"> 听完后自动播放下一首</label>
+          <fieldset class="playlist">
+            <legend>曲目与播放顺序</legend>
+            <div id="track-list"></div>
+          </fieldset>
+          <div class="desk-actions">
+            <button class="ink-button" id="listen" type="button">试听第一首</button>
+            <button class="paper-button" type="submit">保存到本机</button>
+            <a href="./?preview">打开预览首页</a>
+          </div>
+          <div class="desk-actions">
+            <button class="paper-button" id="restore" type="button">载入站点默认设置</button>
+          </div>
+          <p class="desk-status quiet" id="setting-status" role="status"></p>
+        </form>
+        <audio id="sample" preload="none" playsinline></audio>
+      </section>
+      <div>
+        <section class="desk-panel">
+          <h2>小牛养成</h2>
+          <div class="cow-portrait deskcow" id="desk-cow">
+            <img src="assets/sketch-cow.png" alt="" width="1536" height="1024">
+          </div>
+          <dl class="cow-stats">
+            <dt>小牛状态</dt><dd id="stage"></dd>
+            <dt>一起听的时间</dt><dd id="time"></dd>
+            <dt>完整听完</dt><dd id="songs"></dd>
+            <dt>可用青草</dt><dd id="treats"></dd>
+          </dl>
+          <label for="growth" id="growth-label"></label>
+          <progress id="growth"></progress>
+          <div class="desk-actions">
+            <button class="ink-button" id="feed" type="button">喂一把青草</button>
+          </div>
+          <p class="quiet">在首页轻触小牛，弹一个音。长按小牛可回到这里。一起听满一分钟增加一点亲密度。每听完一首就能得到一把青草，喂给小牛再增加一点。进度保存在当前浏览器。</p>
+        </section>
+        <section class="desk-panel">
+          <h2>发布站点默认设置</h2>
+          <p class="quiet">复制这份配置，在 GitHub 替换仓库里的 <code>site-settings.js</code> 并提交。站点更新后，所有访客会听到新设置。</p>
+          <div class="desk-actions">
+            <button class="paper-button" id="copy-config" type="button">复制发布配置</button>
+            <a id="publish-link" href="https://github.com/caipinzhe/cow-piano/edit/main/site-settings.js" target="_blank" rel="noopener">在 GitHub 编辑</a>
+          </div>
+          <textarea class="config-output" id="config" aria-label="发布配置" readonly hidden></textarea>
+          <p class="desk-status quiet" id="publish-status" role="status"></p>
+        </section>
+        <details class="desk-panel">
+          <summary>录音来源与授权</summary>
+          <ul class="credits" id="credits"></ul>
+          <p class="quiet">钢琴采样来自 Versilian Studios，由 nbrosowsky 整理，播放时调整音高、时长和音量。<a href="https://github.com/nbrosowsky/tonejs-instruments/tree/622c2f1c32c8cfce4158ddc3eb26e518ddef37e5">tonejs-instruments</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p>
+        </details>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

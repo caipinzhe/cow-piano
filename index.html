@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="对牛弹琴。点一下，和手绘小牛听一首曲子。">
+  <title>对牛弹琴 · 露间</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="site-settings.js" defer></script>
+  <script src="library.js" defer></script>
+  <script src="player.js" defer></script>
+  <script src="home.js" defer></script>
+</head>
+<body class="home">
+  <main class="pasture" aria-label="对牛弹琴">
+    <div class="cow-portrait" id="cow" tabindex="0" role="img" aria-label="手绘小牛。轻触或按回车弹一个音，长按或按 M 打开管理台。">
+      <img src="assets/sketch-cow.png" width="1536" height="1024" alt="" fetchpriority="high" draggable="false">
+    </div>
+    <button class="ink-button home-play" id="play" type="button">
+      <span class="play-icon" aria-hidden="true"></span>
+      <span id="play-label">给牛弹琴</span>
+    </button>
+    <p class="sr-only" id="announcement" role="status"></p>
+    <noscript><p class="home-error">请启用 JavaScript 后播放。</p></noscript>
+    <audio id="music" preload="metadata" playsinline></audio>
+  </main>
+</body>
+</html>
